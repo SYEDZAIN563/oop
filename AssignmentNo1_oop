@@ -1,0 +1,117 @@
+#include <iostream>
+using namespace std;
+class student {
+private://encapsulation
+    string name;
+    int age;
+    int roll;
+    double gpa;
+public:
+    //setter getter
+    void setname(string n) {
+        name = n;
+    }
+    string namegetter() {
+        return name;
+    }
+    void setage(int a) {
+        age = a;
+    }
+    int agegetter() {
+        return age;
+    }
+    void setroll(int r) {
+        roll = r;
+    }
+    int rollgetter() {
+        return roll;
+    }
+    void setgpa(double g) {
+        gpa = g;
+    }
+    double gpagetter() {
+        return gpa;
+    }
+    void datasetter(string n, int a, int r, double g) {
+        name = n;
+        age = a;
+        roll = r;
+        gpa = g;
+    }
+    student() {
+        name = "unknown";
+        age = 0;
+        roll = 0;
+        gpa = 0;
+    }
+    //parametrized
+    student(string nn, int aa, int rr, double gg) {
+        name = nn;
+        age = aa;
+        roll = rr;
+        gpa = gg;
+    }
+    student(string n, double g) {
+        name = n;
+        gpa = g;
+        age = 20;
+        roll = 1;
+    }
+    //function for gpa cal
+    char gpacal(double gpa) {
+        if (gpa <= 1.5) return 'D';
+        else if (gpa > 1.5 && gpa <= 2.5) return 'C';
+        else if (gpa > 2.5 && gpa <= 3.5) return 'B';
+        else if (gpa > 3.5 && gpa <= 4) return 'A';
+        else return 'X';
+    }
+    void showdata() {
+        cout << "Showing Data" << endl;
+        cout << " Name  : " << name << endl;
+        cout << " Age   : " << age << endl;
+        cout << " Roll  : " << roll << endl;
+        cout << " GPA   : " << gpa << endl;
+        cout << " Grade : " << gpacal(gpa) << endl;
+        cout << "Data displayed" << endl;
+    }
+    ~student() {
+        cout << "\nDestructor activated for student: " << name << endl;
+    }
+};
+
+int main() {
+    student S[3];
+    student s1;
+    student s2("Zain", 19,18, 2.7);
+    student s3("Ali", 3.1);
+
+    cout << "\n*** Displaying constructor objects ***\n";
+    s1.showdata();
+    s2.showdata();
+    s3.showdata();
+
+    string namee;
+    int agee;
+    int rolnoo;
+    double gpaa;
+
+    cout << "\n*** Enter details for 3 students ***\n";
+    for (int i = 0; i < 3; i++) {
+        cout << "\nEnter name: ";
+        cin >> namee;
+        cout << "Enter age: ";
+        cin >> agee;
+        cout << "Enter roll no: ";
+        cin >> rolnoo;
+        cout << "Enter GPA: ";
+        cin >> gpaa;
+        S[i].datasetter(namee, agee, rolnoo, gpaa);
+    }
+
+    cout << "\n*** Displaying all student data ***\n";
+    for (int i = 0; i < 3; i++) {
+        S[i].showdata();
+    }
+
+    return 0;
+}
